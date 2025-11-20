@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz de Embriologia</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e8f5f9;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 520px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #1fa2a3;
+  }
+
+  h2 {
+    text-align: center;
+    color: #146ba0;
+    margin-bottom: 10px;
+  }
+
+  #timer {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #008b8b;
+    margin-bottom: 20px;
+  }
+
+  .question {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #0a3d62;
+  }
+
+  .option {
+    margin: 10px 0;
+    padding: 10px;
+    background: #f1fafc;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: #d8f1f9;
+  }
+
+  img.question-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  #result {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 25px;
+    font-weight: bold;
+    color: #065371;
+  }
+
+  #nextBtn {
+    width: 100%;
+    padding: 12px;
+    background: #1fa2a3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+
+  #nextBtn:hover {
+    background: #178081;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Quiz de Embriologia</h2>
+
+  <div id="timer">Tempo: 20s</div>
+
+  <div id="quiz-container"></div>
+
+  <button id="nextBtn" onclick="nextQuestion()">Próxima pergunta</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "1) Em qual estrutura ocorre a fecundação?",
+      img: "https://images.unsplash.com/photo-1581091012184-5c3d587ccb59?q=80&w=800",
+      options: ["Ovário", "Trompa de Falópio", "Útero", "Endométrio"],
+      answer: 1
+    },
+    {
+      question: "2) O blastocisto surge após qual estrutura?",
+      img: "",
+      options: ["Mórula", "Gástrula", "Nêurula", "Ectoderma"],
+      answer: 0
+    },
+    {
+      question: "3) Qual camada germinativa origina o sistema nervoso?",
+      img: "https://images.unsplash.com/photo-1632064967734-1b8f359bd18d?q=80&w=800",
+      options: ["Endoderma", "Mesoderma", "Ectoderma", "Notochorda"],
+      answer: 2
+    },
+    {
+      question: "4) Em qual estrutura ocorre a implantação do embrião?",
+      img: "",
+      options: ["Miométrio", "Endométrio", "Tuba uterina", "Ovário"],
+      answer: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let timeLeft = 20;
+  let timer;
+
+  function startTimer() {
+    timeLeft = 20;
+    document.getElementById("timer").innerHTML = `Tempo: ${timeLeft}s`;
+
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timer").innerHTML = `Tempo: ${timeLeft}s`;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        nextQuestion();
+      }
+    }, 1000);
+  }
+
+  function loadQuestion() {
+    const q = questions[currentQuestion];
+    const container = document.getElementById("quiz-container");
+
+    let imgTag = q.img
+      ? `<img src="${q.img}" class="question-img">`
+      : "";
+
+    container.innerHTML = `
+      ${imgTag}
+      <div class="question">${q.question}</div>
+      ${q.options
+        .map(
+          (option, index) =>
+            `<label class="option">
+               <input type="radio" name="answer" value="${index}"> ${option}
+             </label>`
+        )
+        .join("")}
+    `;
+  }
+
+  function nextQuestion() {
+    let selected = document.querySelector("input[name='answer']:checked");
+
+    if (selected && Number(selected.value) === questions[currentQuestion].answer) {
+      score++;
+    }
+
+    currentQuestion++;
+    clearInterval(timer);
+
+    if (currentQuestion < questions.length) {
+      loadQuestion();
+      startTimer();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("quiz-container").innerHTML = "";
+    document.getElementById("timer").innerHTML = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("result").innerHTML =
+      `Quiz finalizado!<br><br>Acertos: <strong>${score}</strong> de ${questions.length}`;
+  }
+
+  loadQuestion();
+  startTimer();
+</script>
+
+</body>
+</html>
+   
+</body>
+</html>
